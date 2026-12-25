@@ -1,6 +1,6 @@
 /* Phones held sideways: the same pinned scenes, side by side, with type that fits the height. */
 @media (max-height: 539.98px) {
-  :root { --header: 52px; --gutter: clamp(18px, 4vw, 44px); }
+  :root { --header: 52px; --gutter: max(clamp(18px, 4vw, 44px), var(--notch)); }
   body { font-size: clamp(0.82rem, 3.7 * var(--vh), 1rem); line-height: 1.42; }
   .button { min-height: 44px; padding: 0 16px; }
   .link { padding: 4px 0; }

@@ -19,7 +19,8 @@
   --display: "Stack Sans Notch", "Arial Black", system-ui, sans-serif;
   --text: "Stack Sans Text", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --gutter: clamp(20px, 5vw, 84px);
+  --notch: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* only on phones held sideways */
+  --gutter: max(clamp(20px, 5vw, 84px), var(--notch));
   --header: 76px;
   --vh: 1vh; /* one percent of the height that stays visible with every browser toolbar open */
   --out: cubic-bezier(0.16, 1, 0.3, 1);
