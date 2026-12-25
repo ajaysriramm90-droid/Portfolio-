@@ -1,0 +1,29 @@
+.contact { --line-in: 25; }
+.live .contact { height: calc(230 * var(--vh)); }
+.contact__pin { display: grid; grid-template-columns: 58% 1fr; align-items: center; }
+.contact .focus { top: 13%; right: 6%; width: 36%; height: 70%; }
+.contact__copy { padding: var(--header) 0 90px var(--gutter); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.contact h2 { font-size: clamp(3.4rem, 9vw, 10rem); }
+.contact__mail {
+  font: 600 clamp(1.2rem, 2.7vw, 2.6rem)/1.1 var(--display); letter-spacing: -0.02em;
+  text-decoration: underline var(--accent) 3px; text-underline-offset: 0.28em;
+}
+/* In the live page the thread itself comes to rest under the address. */
+.live.gl .contact__mail { text-decoration-color: transparent; }
+.contact__links { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-top: 10px; }
+.footer {
+  position: absolute; inset: auto var(--gutter) 24px var(--gutter); display: flex; justify-content: space-between; gap: 20px;
+  color: var(--soft); font-size: 0.95rem;
+}
+
+@media (max-width: 820px) and (max-aspect-ratio: 1/1) {
+  .contact { --line-in: 96; }
+  .contact__pin { grid-template-columns: 1fr; align-items: end; }
+  .contact .focus { top: calc(10 * var(--vh)); left: 50%; right: auto; width: 72%; height: calc(40 * var(--vh)); translate: -50% 0; }
+  .contact__copy { margin-top: calc(56 * var(--vh)); padding: 14px var(--gutter) 84px; gap: 12px; }
+  .live .contact__copy { margin-top: 0; padding-top: 0; }
+  .contact h2 { font-size: clamp(3rem, 15.5vw, 5.4rem); }
+  .contact__mail { font-size: clamp(1.15rem, 6vw, 2rem); }
+  .contact__links { display: grid; grid-template-columns: auto auto; gap: 0 28px; }
+  .footer { font-size: 0.85rem; }
+}

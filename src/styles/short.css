@@ -1,0 +1,53 @@
+/* Phones held sideways: the same pinned scenes, side by side, with type that fits the height. */
+@media (max-height: 539.98px) {
+  :root { --header: 52px; --gutter: clamp(18px, 4vw, 44px); }
+  body { font-size: clamp(0.82rem, 3.7 * var(--vh), 1rem); line-height: 1.42; }
+  .button { min-height: 44px; padding: 0 16px; }
+  .link { padding: 4px 0; }
+  .tools { gap: 4px; }
+  .tools li { padding: 2px 8px; font-size: 0.95em; }
+
+  .tower { --screen: max(100 * var(--vh), 280px); --pt: 62px; --ph: calc(var(--screen) - 138px); --pr: 9vw; }
+  .hero__intro { top: calc(var(--pt) + var(--ph) + 14px); }
+  .hero__intro p { font-size: 1.05em; }
+  .hero__intro .actions { flex-wrap: nowrap; gap: 8px; }
+  .live .about__pin { padding-bottom: 14px; gap: calc(2.6 * var(--vh)); }
+  .about__statement { font-size: clamp(1.1rem, 6.2 * var(--vh), 2rem); }
+  .facts { gap: 8px 22px; padding: 0; }
+  .facts dt { font-size: 0.95em; }
+  .facts dd { font-size: 1.05em; }
+  .facts__score { grid-column: auto; }
+  .facts__score b { font-size: 1.7em; line-height: 1; }
+  .gauge { display: none; }
+  .layer__copy { gap: calc(2.4 * var(--vh)); }
+  .layer h3 { font-size: clamp(2.6rem, min(9.4vw, 21 * var(--vh)), 6rem); }
+  .layer__lead { font-size: 1.25em; }
+  .layer .tools { gap: 2px 16px; }
+  .layer .tools li { font-size: 1.2em; }
+
+  .timeline { --size: min(10 * var(--vh), 4.6vw); --lines: 1; }
+  .timeline__pin { padding-bottom: 8px; }
+  .timeline__head { gap: 8px 32px; }
+  .timeline .focus { inset: calc(var(--header) + 15 * var(--vh) + var(--size)) 0 17% 0; }
+  .timeline__list b { font-size: 1.15em; }
+
+  .project__pin { grid-template-columns: 48% 1fr; }
+  .project--flip .project__pin { grid-template-columns: 1fr 48%; }
+  .project .focus { width: 48%; }
+  .project__copy { gap: calc(1.9 * var(--vh)); }
+  .project h3 { font-size: min(8.8 * var(--vh), 4.4vw); }
+  .project__points { font-size: 1em; line-height: 1.4; }
+
+  .internships { --size: min(10 * var(--vh), 5.4vw); }
+  .intern h3 { font-size: 1.45em; }
+  .intern ul { font-size: 1em; }
+  .certificates h2 { font-size: min(11 * var(--vh), 5vw); }
+  .certificates__list b { font-size: 1.5em; }
+  .certificates__list span { font-size: 1.05em; }
+
+  .contact__copy { padding-bottom: 46px; gap: calc(2.4 * var(--vh)); }
+  .contact h2 { font-size: min(16 * var(--vh), 8vw); }
+  .contact__mail { font-size: min(7 * var(--vh), 3.4vw); }
+  .contact__links { padding-top: calc(2 * var(--vh)); gap: 0 22px; }
+  .footer { bottom: 10px; font-size: 0.95em; }
+}

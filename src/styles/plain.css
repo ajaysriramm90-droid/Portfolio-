@@ -1,0 +1,28 @@
+/*
+ * The page without its long scroll. Reduced motion keeps the finished 3D pictures (`stage`).
+ * Without WebGL2 or JavaScript there are no pictures, and every section shrinks to its text.
+ */
+html:not(.live) .header { background: var(--ground); transition: color 0.3s, background-color 0.3s; }
+html.menu-open { overflow: hidden; }
+
+@media not all and (max-width: 820px) and (max-aspect-ratio: 1/1) {
+  html:not(.live) .about__pin { display: grid; grid-template-columns: 1.1fr 1fr; gap: calc(4 * var(--vh)) 6vw; align-items: start; }
+  html:not(.live) .about__statement { grid-row: 1 / 3; grid-column: 1; }
+  html:not(.live) .layer__copy { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px 6vw; align-items: center; padding: calc(8 * var(--vh)) var(--gutter); }
+  html:not(.live) .layer h3 { grid-row: 1 / 3; }
+  html:not(.live) .layer__lead { align-self: end; }
+  html:not(.live) .layer .tools { align-self: start; }
+}
+@media (max-width: 820px) and (max-aspect-ratio: 1/1) {
+  /* The words stand on solid ground, so the line passes behind them unseen. */
+  html:not(.live) :is(.project__copy, .certificates__copy, .contact__copy, .intern) { background: var(--ground); }
+  html:not(.live) .internships__pin { gap: 0; padding-inline: 0; }
+  html:not(.live) .internships h2 { margin-inline: var(--gutter); }
+  html:not(.live) .intern { padding: 14px var(--gutter); }
+}
+
+html:not(.stage) [data-pin] { min-height: 0; }
+html:not(.stage) :is(.project__pin, .internships__pin, .certificates__pin, .contact__pin) { display: block; padding: calc(13 * var(--vh)) var(--gutter); }
+html:not(.stage) :is(.project__copy, .certificates__copy, .contact__copy, .intern) { margin: 0; padding: 0; max-width: 46rem; }
+html:not(.stage) .intern { margin-top: calc(6 * var(--vh)); }
+html:not(.stage) .internships h2 { margin-inline: 0; }

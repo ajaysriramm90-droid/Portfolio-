@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "Stack Sans Notch";
+  src: url("../assets/fonts/stack-sans-notch-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Stack Sans Text";
+  src: url("../assets/fonts/stack-sans-text-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+/* Palette from the portrait: suit navy, shirt white, tie silver, plus one lacquer red. */
+:root {
+  --ink: #131a2b;
+  --lacquer: #db3419;
+
+  --display: "Stack Sans Notch", "Arial Black", system-ui, sans-serif;
+  --text: "Stack Sans Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --gutter: clamp(20px, 5vw, 84px);
+  --header: 76px;
+  --vh: 1vh; /* one percent of the height that stays visible with every browser toolbar open */
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (height: 1svh) { :root { --vh: 1svh; } }
+
+/* Every section sits on one flat ground. Text colours follow from it.
+   --wait is the opacity of text whose turn has not come. It keeps 4.5:1 contrast (3:1 on lacquer). */
+[data-tone="light"]   { --ground: #f6f7f9; --fg: #131a2b; --soft: #4a5468; --slab: #e4e8ee; --accent: #db3419; --wait: .64; }
+[data-tone="silver"]  { --ground: #ccd2db; --fg: #131a2b; --soft: #38435a; --slab: #dfe3e9; --accent: #c42a11; --wait: .68; }
+[data-tone="lacquer"] { --ground: #db3419; --fg: #ffffff; --soft: #ffffff; --slab: #c22a11; --accent: #ffffff; --wait: .74; }
+[data-tone="suit"]    { --ground: #232e4a; --fg: #ffffff; --soft: #c0cade; --slab: #303d5e; --accent: #ff6a4d; --wait: .54; }
+[data-tone="ink"]     { --ground: #11182b; --fg: #ffffff; --soft: #b2bdd2; --slab: #212b45; --accent: #ff6a4d; --wait: .5; }

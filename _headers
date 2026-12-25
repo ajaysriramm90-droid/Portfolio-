@@ -1,14 +1,16 @@
+# Read by Cloudflare Pages and Netlify. Other hosts ignore this file.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/assets/vendor/*
+# Every dist/ URL carries a content hash, so it can be cached for good.
+/dist/*
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/css/*
-  Cache-Control: public, max-age=3600, must-revalidate
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
-/assets/js/*
-  Cache-Control: public, max-age=3600, must-revalidate
+/assets/img/*
+  Cache-Control: public, max-age=604800

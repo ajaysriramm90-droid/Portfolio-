@@ -1,0 +1,38 @@
+.header {
+  position: fixed; z-index: 10; inset: 0 0 auto 0; height: var(--header);
+  display: flex; align-items: center; gap: 28px; padding: 0 var(--gutter);
+  color: var(--fg); transition: color 0.3s; pointer-events: none;
+}
+.header > * { pointer-events: auto; }
+.mark { flex: none; width: 40px; height: 40px; color: var(--fg); transition: color 0.3s; }
+.mark svg { width: 100%; height: 100%; }
+.mark__progress { fill: var(--accent); }
+[data-tone="lacquer"].header .mark { color: #7d1405; }
+.nav { display: flex; gap: clamp(14px, 1.9vw, 28px); margin-right: auto; }
+.nav a { padding: 10px 0; font-weight: 500; font-size: 0.98rem; text-decoration: none; }
+.nav a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size 0.4s var(--out); }
+.nav a[aria-current="true"] { background-size: 100% 2px; }
+@media (hover: hover) { .nav a:hover { background-size: 100% 2px; } }
+/* The links step aside while the page scrolls down. Scrolling up, pointing at them or tabbing to them brings them back. */
+@media (min-width: 820.02px) {
+  .live .nav { transition: opacity 0.3s, transform 0.5s var(--out); }
+  .live .is-reading:not(:hover) .nav:not(:focus-within) { opacity: 0; transform: translateY(-14px); }
+}
+@media (min-width: 820.02px) and (hover: none) { .live .is-reading .nav:not(:focus-within) { pointer-events: none; } }
+.menu-button { display: none; }
+
+@media (max-width: 820px) {
+  .header { gap: 12px; }
+  .mark { margin-right: auto; }
+  .menu-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; position: relative; z-index: 2; }
+  .mark, .header .button--small { position: relative; z-index: 2; }
+  .header .button--small { padding: 0 14px; }
+  .nav {
+    position: fixed; z-index: 1; inset: 0; height: 100dvh; flex-direction: column; justify-content: center; gap: 4px;
+    padding: var(--header) var(--gutter) 24px; background: #11182b; color: #fff;
+    visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.6s var(--out), visibility 0s 0.6s;
+  }
+  .nav a { font: 700 clamp(1.4rem, min(10.5vw, 8.5 * var(--vh)), 3.2rem)/1.05 var(--display); letter-spacing: -0.03em; padding: 6px 0; }
+  .menu-open .nav { visibility: visible; clip-path: inset(0); transition: clip-path 0.6s var(--out), visibility 0s; }
+  .menu-open .header { --fg: #fff; --ground: #11182b; --accent: #ff6a4d; }
+}

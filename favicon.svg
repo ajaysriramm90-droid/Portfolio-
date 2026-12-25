@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#060608"/><path d="M16 48 L32 14 L48 48 M22.5 36 H41.5" fill="none" stroke="#c8ff3e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>path { fill: #131a2b } .top { fill: #db3419 } @media (prefers-color-scheme: dark) { path { fill: #f6f7f9 } .top { fill: #ff6a4d } }</style>
+  <clipPath id="a"><path d="M15.2 2h9.6L38 38h-9.4l-2.3-7H13.7l-2.3 7H2zM16 23.6h8L20 11.2z" clip-rule="evenodd"/></clipPath>
+  <g clip-path="url(#a)">
+    <path class="top" d="M0 2h40v6H0z"/>
+    <path d="M0 9.5h40v6H0zM0 17h40v6H0zM0 24.5h40v6H0zM0 32h40v6H0z"/>
+  </g>
+</svg>

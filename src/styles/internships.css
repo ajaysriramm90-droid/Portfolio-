@@ -1,0 +1,43 @@
+.internships {
+  --line-in: 30; --line-out: 45;
+  --size: min(clamp(2.5rem, 6.2vw, 6.6rem), 13 * var(--vh)); /* heading size; the towers start right below it */
+}
+.live .internships { height: calc(340 * var(--vh)); }
+.internships__pin {
+  display: grid; grid-template-columns: 1fr minmax(260px, 31vw) 1fr; grid-template-rows: auto 1fr;
+  gap: 0 clamp(20px, 3vw, 56px); padding: calc(var(--header) + 2 * var(--vh)) var(--gutter) calc(3 * var(--vh));
+}
+.internships h2 { grid-column: 1 / -1; font-size: var(--size); }
+.internships .focus { inset: calc(var(--header) + 8 * var(--vh) + var(--size) * 0.92) 33.5% calc(4 * var(--vh)); }
+
+.intern { align-self: center; display: grid; gap: min(16px, 1.8 * var(--vh)); }
+.intern--a { grid-column: 1; }
+.intern--b { grid-column: 3; }
+.intern h3 { font-size: clamp(1.5rem, 2.25vw, 2.6rem); }
+.intern__role { font-weight: 600; }
+.intern__role span { font-weight: 400; color: var(--soft); }
+.intern ul { display: grid; gap: min(14px, 1.8 * var(--vh)); font-size: clamp(0.95rem, min(1.25vw, 2.5 * var(--vh)), 1.2rem); }
+.intern li { position: relative; padding-left: 22px; }
+.intern li::before {
+  content: ""; position: absolute; top: 0.48em; left: 0; width: 11px; height: 11px; border-radius: 3px;
+  background: var(--accent); transform: scale(var(--mark, 1));
+}
+
+@media (max-width: 820px) and (max-aspect-ratio: 1/1) {
+  .internships { --line-in: 96; --line-out: 96; }
+  .internships__pin { grid-template-columns: 1fr; gap: 18px; padding: calc(var(--header) + 4px) var(--gutter) 24px; }
+  .internships .focus { inset: 150px 8% auto 4%; height: max(120px, 100 * var(--vh) - 520px); }
+  .internships h2 { font-size: clamp(2rem, 9vw, 3.4rem); }
+  .intern { grid-column: 1; align-self: end; gap: 6px; }
+  .intern--a { margin-top: calc(38 * var(--vh)); }
+  .live .internships__pin { grid-template-rows: 1fr auto auto; }
+  .live .internships h2 { align-self: start; }
+  .live .intern--a { margin-top: 0; }
+  .intern h3 { font-size: 1.35rem; }
+  .intern__role { line-height: 1.35; }
+}
+
+/* Small screens: one bullet at a time for each side, swapped as the lines reach the next floor. */
+@media (max-width: 820px), (max-height: 539.98px) {
+  .live .intern li { grid-area: 1 / 1; }
+}
