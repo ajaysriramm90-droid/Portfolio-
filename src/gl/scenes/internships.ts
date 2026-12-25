@@ -9,6 +9,7 @@ const SIDE = 1.16; // distance of each tower from the middle
 const FLOOR_H = 1.86;
 const PLATE = { w: 1.84, h: 0.2, d: 1.84 };
 const TOP = PLATE.h / 2;
+const BELOW = -FLOOR_H * 3.3; // under the edge of the screen
 
 /** Moves the pieces of one model: `pop` builds it, `run` plays it while the line passes. */
 type Model = (pop: number, run: number, tick: Tick) => void;
@@ -95,8 +96,12 @@ export class Internships extends Diorama {
     this.bead.x = 0; this.bead.z = 0.6;
 
     this.plates.forEach(({ item, side, level }) => {
-      const e = this.arrive(level);
-      item.at(side * SIDE + side * (1 - e) * 3, -level * FLOOR_H, 0).turn(0, (1 - e) * side * 1.2, 0);
+      const e = this.arrive(level), y = -level * FLOOR_H;
+      // Phones have free space at the sides. Elsewhere the text is there, so the plates rise from below,
+      // just far enough apart to turn without touching.
+      if (this.narrow) item.at(side * (SIDE + (1 - e) * 3), y, 0);
+      else item.at(side * (SIDE + (1 - e) * 0.25), lerp(BELOW, y, e), 0);
+      item.turn(0, (1 - e) * side * 1.2, 0);
       item.size(PLATE.w, PLATE.h, PLATE.d, 0.08);
       if (e < 0.01) item.hide();
     });
