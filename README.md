@@ -19,7 +19,7 @@ After changing anything in `src/`, run `npm run build` and commit `dist/` and `i
 
 Serve the root of the `main` branch.
 
-- **Cloudflare Workers:** connect the repository, name the project `portfolio` and deploy. `wrangler.jsonc` holds the settings and `.assetsignore` lists what stays off the site.
+- **Cloudflare Workers:** connect the repository, name the project `portfolio2` and deploy. `wrangler.jsonc` holds the settings and `.assetsignore` lists what stays off the site.
 - **Cloudflare Pages or Netlify:** connect the repository, leave the build command empty and use `/` as the output directory. `_headers` sets caching and basic security headers.
 - **GitHub Pages:** Settings, Pages, deploy from a branch, `main`, `/ (root)`.
 

@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers, static files only. The name must match the project name in the Cloudflare dashboard.
-  "name": "portfolio",
+  "name": "portfolio2",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./", "not_found_handling": "404-page" }
 }
