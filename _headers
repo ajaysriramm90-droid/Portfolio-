@@ -1,4 +1,4 @@
-# Read by Cloudflare Pages and Netlify. Other hosts ignore this file.
+# Read by Cloudflare Workers, Cloudflare Pages and Netlify. Other hosts ignore this file.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

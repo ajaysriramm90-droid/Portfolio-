@@ -1,0 +1,15 @@
+# Files Cloudflare Workers must not publish. Everything else in the repository is the site.
+**/node_modules
+**/.git
+**/.DS_Store
+**/*.log
+/.wrangler
+/.gitignore
+/.nojekyll
+/src
+/scripts
+/package.json
+/package-lock.json
+/tsconfig.json
+/wrangler.jsonc
+/README.md
